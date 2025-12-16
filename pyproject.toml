@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sqlub"
+version = "0.1.0"
+description = "An opinionated SQL linting tool based on sqlfluff"
+readme = "GEMINI.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+  {name = "Dan Nguyen", email = "dansonguyen@gmail.com"}
+]
+dependencies = [
+  "click",
+  "sqlfluff",
+  "tomli; python_version < '3.11'"
+]
+
+[project.scripts]
+sqlub = "sqlub.cli:cli"
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "black",
+  "flake8"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
